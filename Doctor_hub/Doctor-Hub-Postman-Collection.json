@@ -1,0 +1,300 @@
+{
+  "info": {
+    "name": "Doctor Hub API",
+    "description": "Complete API testing collection for Doctor Hub Healthcare System",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Patient\",\n  \"email\": \"testpatient@example.com\",\n  \"password\": \"123456\",\n  \"phone\": \"9876543210\",\n  \"role\": \"patient\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"]}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient1@doctorhub.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"]}
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"]}
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"9876543211\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/auth/profile", "host": ["{{baseUrl}}"], "path": ["api", "auth", "profile"]}
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"123456\",\n  \"newPassword\": \"newpassword123\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/auth/change-password", "host": ["{{baseUrl}}"], "path": ["api", "auth", "change-password"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Get All Doctors",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/doctors?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "doctors"]}
+          }
+        },
+        {
+          "name": "Get Single Doctor",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/doctors/1", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "1"]}
+          }
+        },
+        {
+          "name": "Search Doctors",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/doctors/search?q=Rajesh", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "search"], "query": [{"key": "q", "value": "Rajesh"}]}
+          }
+        },
+        {
+          "name": "Get Doctors by Disease",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/doctors/disease/Asthma", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "disease", "Asthma"]}
+          }
+        },
+        {
+          "name": "Get Doctors by Treatment Type",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/api/doctors/treatment/Allopathic", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "treatment", "Allopathic"]}
+          }
+        },
+        {
+          "name": "Update Doctor Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{doctorToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialization\": \"General Physician\",\n  \"consultation_fee\": 600,\n  \"experience_years\": 12\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/doctors/profile", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "profile"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor_id\": 1,\n  \"clinic_id\": 1,\n  \"appointment_date\": \"2024-12-25\",\n  \"appointment_time\": \"10:30\",\n  \"symptoms\": \"Chest pain and shortness of breath\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments"]}
+          }
+        },
+        {
+          "name": "Get My Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/appointments/my-appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "my-appointments"]}
+          }
+        },
+        {
+          "name": "Get Doctor Appointments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{doctorToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/appointments/doctor-appointments", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "doctor-appointments"]}
+          }
+        },
+        {
+          "name": "Get Single Appointment",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/appointments/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "1"]}
+          }
+        },
+        {
+          "name": "Cancel Appointment",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Cannot make it\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/appointments/1", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Upload Payment Screenshot",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500,\n  \"transaction_id\": \"TXN20241220001\",\n  \"screenshot_path\": \"/uploads/payment_screenshot.jpg\",\n  \"payment_method\": \"UPI\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/payments/upload/1", "host": ["{{baseUrl}}"], "path": ["api", "payments", "upload", "1"]}
+          }
+        },
+        {
+          "name": "Verify Payment",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"verified\",\n  \"remarks\": \"Payment verified successfully\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/payments/verify/1", "host": ["{{baseUrl}}"], "path": ["api", "payments", "verify", "1"]}
+          }
+        },
+        {
+          "name": "Get Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/payments/status/1", "host": ["{{baseUrl}}"], "path": ["api", "payments", "status", "1"]}
+          }
+        },
+        {
+          "name": "Get Pending Payments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": {"raw": "{{baseUrl}}/api/payments/pending", "host": ["{{baseUrl}}"], "path": ["api", "payments", "pending"]}
+          }
+        },
+        {
+          "name": "Get Payment History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/payments/history", "host": ["{{baseUrl}}"], "path": ["api", "payments", "history"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medical History",
+      "item": [
+        {
+          "name": "Add Medical History",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{doctorToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": 1,\n  \"appointment_id\": 1,\n  \"history_type\": \"visit\",\n  \"title\": \"Checkup\",\n  \"description\": \"Patient has chest pain and elevated blood pressure\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/history", "host": ["{{baseUrl}}"], "path": ["api", "history"]}
+          }
+        },
+        {
+          "name": "Get My Medical History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/history/my-history", "host": ["{{baseUrl}}"], "path": ["api", "history", "my-history"]}
+          }
+        },
+        {
+          "name": "Get Single History Record",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/history/1", "host": ["{{baseUrl}}"], "path": ["api", "history", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prescriptions",
+      "item": [
+        {
+          "name": "Add Prescription",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{doctorToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointment_id\": 1,\n  \"patient_id\": 1,\n  \"medicine_name\": \"Aspirin\",\n  \"dosage\": \"500mg\",\n  \"frequency\": \"Twice daily\",\n  \"duration\": \"7 days\",\n  \"instructions\": \"Take after meals\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/api/prescriptions", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions"]}
+          }
+        },
+        {
+          "name": "Get My Prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/prescriptions/my-prescriptions", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "my-prescriptions"]}
+          }
+        },
+        {
+          "name": "Get Single Prescription",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/api/prescriptions/1", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "1"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5000"},
+    {"key": "token", "value": ""},
+    {"key": "doctorToken", "value": ""},
+    {"key": "adminToken", "value": ""}
+  ]
+}
